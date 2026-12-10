@@ -1,0 +1,113 @@
+#intro {
+  --stage-width: min(100vw, 177.77778dvh, 1520px);
+  --stage-height: min(56.25vw, 100dvh, 855px);
+  position: fixed;
+  inset: 0;
+  color-scheme: light;
+  overflow: auto;
+  background: #bdbdbb url("intro/desk.webp") center / cover fixed;
+  color: var(--ink);
+}
+.desk {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, 1520px);
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(14px, 6vw, 100px);
+  padding: clamp(28px, 7vw, 110px) clamp(20px, 9vw, 135px);
+}
+.desk img { pointer-events: none; user-select: none }
+.desk .badge, #open-paper { width: min(100%, 500px); justify-self: center; max-height: 68dvh; object-fit: contain }
+.desk .badge { width: min(75%, 330px) }
+.dispatch, #intro:is([data-scene=document], [data-scene=files]) .badge { display: none }
+#intro:is([data-scene=push], [data-scene=folder]) .badge {
+  position: absolute;
+  inset: calc(50% - var(--stage-height) * .3019) auto auto calc(50% - var(--stage-width) * .3515);
+  width: calc(var(--stage-width) * .1948);
+}
+#intro:is([data-scene=push], [data-scene=folder]) .dispatch {
+  position: absolute;
+  display: block;
+  inset: calc(50% - var(--stage-height) * .2204) auto auto calc(50% - var(--stage-width) * .0781);
+  width: calc(var(--stage-width) * .2849);
+}
+.dispatch-folder { display: block; width: 100% }
+.dispatch-hand {
+  position: absolute;
+  left: -3.65%;
+  top: calc(var(--stage-height) * .2204 - 50dvh);
+  width: 63%;
+  height: calc(50dvh + var(--stage-height) * .0954);
+}
+#intro[data-scene=push] :is(.dispatch-folder, .dispatch-hand) {
+  animation: slide-in .84s cubic-bezier(.22,.7,.18,1) both;
+}
+#intro[data-scene=folder] .dispatch-hand { animation: withdraw .59s ease-in both }
+#intro[data-scene=folder] #intro-copy {
+  position: absolute;
+  top: calc(50% + var(--stage-height) * .36);
+  left: calc(50% + var(--stage-width) * .2057);
+  min-height: 0;
+}
+#intro[data-scene=folder] #intro-next { margin-top: 0; animation-delay: .45s }
+#intro[data-scene=files] .desk { display: grid; grid-template-columns: minmax(0, 1fr) }
+#intro-copy, #case-files { min-width: 0 }
+#intro-copy { display: flex; flex-direction: column; align-items: start; justify-content: center; min-height: 13rem; max-width: 34rem }
+#case-files { container-type: inline-size }
+#intro-title { margin: 0 0 .65em; font: inherit; font-size: clamp(24px, 3.4vw, 42px) }
+#intro-text, #case-instructions { margin: 0; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.55; white-space: pre-wrap }
+#intro-text { cursor: pointer }
+#intro-next, #case-next {
+  padding: .65rem 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--clue-ink);
+  text-underline-offset: .2em;
+  animation: intro-ink .4s both;
+}
+#intro-next { margin-top: 1.1rem }
+#intro-next:hover, #case-next:hover { text-decoration: underline }
+#case-instructions { min-height: 3.15em }
+#papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2.4vw; margin-block: .8rem 1.2rem }
+#papers button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: .2rem;
+  min-width: 0;
+}
+#papers button:nth-child(1) { --offset: 29cqw; --paper-angle: -11deg; margin-top: 4.3cqw }
+#papers button:nth-child(2) { --offset: 6cqw; --paper-angle: 4deg }
+#papers button:nth-child(3) { --offset: -24cqw; --paper-angle: 12deg; margin-top: 3.1cqw }
+#papers.unfold button { animation: unfold .42s ease-out backwards }
+#papers img {
+  display: block;
+  max-width: 96%;
+  width: auto;
+  height: min(50dvh, 29vw);
+  object-fit: contain;
+  rotate: var(--paper-angle);
+  transform-origin: center 42%;
+  transition: filter .2s, transform .2s;
+}
+#papers button:is(:hover, :focus-visible) img {
+  transform: translateY(-.3cqw);
+  filter: drop-shadow(0 .32cqw .28cqw #1112);
+}
+#papers .read-file img { filter: saturate(.55) }
+.case-footer { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; min-height: 44px }
+.case-footer output { color: #413a33; font-size: .95rem }
+
+@keyframes intro-ink { from { opacity: 0; filter: blur(1px) } to { opacity: 1; filter: none } }
+@keyframes slide-in { from { transform: translateY(calc(var(--stage-width) * -.5)) } to { transform: translateY(0) } }
+@keyframes withdraw { to { transform: translateY(-110%) } }
+@keyframes unfold { from { translate: var(--offset) 3cqw; opacity: .3 } to { translate: 0; opacity: 1 } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dispatch-hand { display: none }
+}

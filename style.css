@@ -1,0 +1,247 @@
+@font-face {
+  font-family: "Special Elite";
+  src: url("assets/SpecialElite-Regular.ttf");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #d3cabc;
+  --ink: #29231e;
+  --bone: #efeae1;
+  --clue-light: #9fc2ff;
+  --clue-ink: #214e8e;
+  --klein-blue: #002fa7;
+  --thread: var(--klein-blue);
+}
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; overflow: hidden; background: #090909; font-family: "Special Elite", "Courier New", monospace }
+button { font: inherit; color: inherit; cursor: pointer }
+button:focus-visible { outline: 1px solid currentColor; outline-offset: 3px }
+button:disabled { cursor: default }
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+#viewport.target { cursor: pointer }
+#viewport.looking { cursor: grabbing }
+#viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 48%, #0a0b1033 85%, #05050888);
+  pointer-events: none;
+}
+#art { position: absolute; width: 2400px; height: 1050px; transform-origin: top left }
+#background { width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none }
+#viewport.altar #background { filter: brightness(1.15) }
+#room-controls {
+  position: absolute;
+  z-index: 1;
+  right: clamp(12px, 3vw, 44px);
+  bottom: clamp(10px, 3vh, 34px);
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+  color: var(--bone);
+  font-size: clamp(12px, 1.2vw, 16px);
+  text-shadow: 0 1px 4px #000, 0 1px 10px #000, 0 1px 14px #000;
+}
+#room-notebook { min-height: 44px; color: inherit; border: 0; padding: .4rem .6rem; background: #141217dc }
+#room-notebook:hover { color: var(--clue-light) }
+#room-notebook kbd { font: inherit; padding-right: .4em; color: var(--clue-light) }
+#object-name {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: max(5.8rem, 10vh);
+  max-width: 90%;
+  translate: -50%;
+  padding: .45rem .8rem;
+  color: var(--bone);
+  background: #121016df;
+  pointer-events: none;
+}
+
+dialog { border: 0; padding: 0; background: transparent; outline: none }
+#reading {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 100dvh;
+  padding: min(11vh, 95px) clamp(20px, 10vw, 145px) min(5vh, 45px);
+  color: var(--bone);
+  background: linear-gradient(transparent, #050506ed 45%, #050506);
+  text-shadow: 0 1px 4px #000;
+}
+#reading::backdrop { background: #0002 }
+#reading.altar-dialogue { background: linear-gradient(transparent, #050506de 50%, #050506 77%); padding-top: min(8vh, 70px) }
+.reading-inner { width: min(100%, 860px); margin-inline: auto }
+#entry-title { font: inherit; font-size: clamp(21px, 2.2vw, 32px); margin: 0 0 .68em }
+#entry-text { font-size: clamp(17px, 1.55vw, 24px); line-height: 1.58; min-height: 4.8em; white-space: pre-wrap; cursor: pointer }
+#entry-actions { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; align-items: baseline; min-height: 44px }
+#entry-actions button {
+  padding: .6rem 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--clue-light);
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+#entry-actions button:hover, .keyword:hover { text-decoration: underline; text-underline-offset: .17em }
+#entry-actions .passage-hint { width: 100%; margin: .12rem 0 0; color: #c2b2a0; font-size: .93rem }
+.keyword { padding: 0; border: 0; background: transparent; color: var(--klein-blue); text-shadow: none; white-space: nowrap }
+#reading .keyword {
+  text-decoration-color: #9eb7f0;
+  outline-color: #9eb7f0;
+}
+.keyword.collected { text-decoration: underline dotted; text-underline-offset: .15em }
+.keyword:disabled { cursor: inherit }
+#reading.dark {
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: clamp(22px, 8vw, 105px);
+  background: #000;
+  text-align: center;
+}
+#reading.dark[open] { display: grid; place-items: center }
+#reading.dark::backdrop { background: #000 }
+#reading.dark .reading-inner { width: min(100%, 38em); max-height: 100%; overflow: auto }
+#reading.dark #entry-text { min-height: auto }
+#reading.dark #entry-actions { justify-content: center; margin-top: 1.25rem }
+#reading.dark #entry-actions button { color: #b5a999 }
+
+#journal {
+  color-scheme: light;
+  width: min(96vw, 164vh, 1400px);
+  aspect-ratio: 756 / 431;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  isolation: isolate;
+  container-type: inline-size;
+  color: var(--ink);
+  user-select: none;
+}
+#journal::backdrop { background: #08090bce; backdrop-filter: blur(3px) }
+.spread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 22px #000a);
+}
+.leaf {
+  position: absolute;
+  top: 11.5%;
+  height: 79%;
+  font-size: clamp(13px, 1.55cqw, 22px);
+  scrollbar-width: thin;
+  scrollbar-color: #96847477 transparent;
+}
+.leaf h2 { margin: 0; font: inherit; font-size: clamp(20px, 2.9cqw, 36px); letter-spacing: -.04em }
+.board-leaf { left: 8.8%; width: 37%; display: flex; flex-direction: column }
+.clue-leaf { left: 53%; width: 34.8%; overflow: auto; padding: 0 .3rem .2rem }
+#clue-count { font-size: .50em; color: #625345; letter-spacing: normal; vertical-align: .15em }
+#clue-grid { display: flex; flex-wrap: wrap; align-content: start; gap: .1rem .65rem; margin-top: .6em }
+#clue-grid button, #pinned-clues button, #board-actions button, #journal-close {
+  border: 0;
+  background: none;
+}
+#clue-grid button {
+  padding: .45rem .16rem;
+  min-height: 37px;
+  touch-action: none;
+  cursor: grab;
+}
+#clue-grid button:hover, #board-actions button:hover { color: var(--clue-ink); text-decoration: underline }
+#clue-grid button:focus-visible, #pinned-clues button:focus-visible {
+  outline: none;
+  color: var(--clue-ink);
+  text-decoration: underline .13em;
+  text-underline-offset: .2em;
+}
+#clue-hint, #board-feedback, #board-empty { color: #625345; line-height: 1.4; font-size: clamp(12px, 1.18cqw, 17px) }
+#clue-hint { margin: .7em 0 0; max-width: 29ch }
+#clue-board { position: relative; flex: 1; min-height: 0; margin: .38rem 0 .18rem }
+#yarn, #pinned-clues { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+#pinned-clues button {
+  position: absolute;
+  translate: -50% -.23em;
+  z-index: 1;
+  padding: .74em .28em .35em;
+  white-space: nowrap;
+  pointer-events: auto;
+  touch-action: none;
+  line-height: 1.15;
+  text-shadow: 0 0 .35em #e6d8c8, 0 0 .24em #e6d8c8;
+}
+#pinned-clues button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - .21em);
+  width: .42em;
+  height: .42em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f9c499 4%, #aa7053 26%, #583425 60%, #3d271e 100%);
+  box-shadow: 0 1px 2px #37271baa;
+}
+#pinned-clues button[aria-pressed=true] { color: var(--thread); text-decoration: underline; text-underline-offset: .18em }
+#pinned-clues button:disabled { color: #514035; pointer-events: none }
+#pinned-clues button:not(:disabled):hover { color: var(--thread) }
+#board-empty { position: absolute; top: 45%; inset-inline: 10%; margin: 0; text-align: center; pointer-events: none }
+#board-feedback { min-height: 2.8em; margin: .2rem 0 0 }
+#journal-story { flex: 1; overflow: auto; margin: .55em 0 .4em; padding-right: .45em; white-space: pre-wrap; line-height: 1.52 }
+#board-actions { min-height: 1.9em }
+#board-actions button { padding: .3rem 0; min-height: 1.9em; text-underline-offset: .18em; color: var(--clue-ink) }
+.clue-ghost {
+  position: absolute;
+  z-index: 4;
+  translate: -50% -50%;
+  padding: .45rem .65rem .25rem;
+  color: var(--thread);
+  background: #e4d6c4;
+  box-shadow: 0 5px 12px #31211752;
+  font-size: clamp(13px, 1.55cqw, 22px);
+  pointer-events: none;
+}
+#bookmarks { position: absolute; left: 90%; top: 14%; width: 3.4%; height: 75%; display: flex; flex-direction: column; gap: 1.5% }
+#bookmarks button { width: 100%; height: 10%; border: 0; background: url("assets/bookmark.png") no-repeat center/contain }
+#bookmarks button:hover, #bookmarks button[aria-current=true] { filter: brightness(.75) }
+#journal-close {
+  position: absolute;
+  left: 88%;
+  top: 2%;
+  width: max(28px, 4cqw);
+  height: max(27px, 4cqw);
+  font: clamp(23px, 3.4cqw, 43px)/1 Arial, sans-serif;
+  color: #534338;
+}
+#toast {
+  position: fixed;
+  right: 3vw;
+  bottom: 10vh;
+  max-width: min(42em, 90vw);
+  color: var(--bone);
+  text-shadow: 0 1px 4px #000, 0 0 8px #000;
+  text-align: right;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
