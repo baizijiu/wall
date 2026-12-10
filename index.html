@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Rats in the Walls</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
+  <script defer src="story.js"></script>
+  <script defer src="masks.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <section id="intro" data-scene="start" aria-label="Anchester Chronicle">
+    <div class="desk">
+      <img class="badge" src="intro/badge.png" alt="Press badge" draggable="false">
+      <div class="dispatch" aria-hidden="true">
+        <img class="dispatch-folder" src="intro/folder.png" alt="" draggable="false">
+        <img class="dispatch-hand" src="intro/hand.png" alt="" draggable="false">
+      </div>
+      <img id="open-paper" alt="" draggable="false" hidden>
+      <div id="intro-copy">
+        <h1 id="intro-title" hidden></h1>
+        <div id="intro-text"></div>
+        <button type="button" id="intro-next"></button>
+      </div>
+      <div id="case-files" hidden>
+        <p id="case-instructions"></p>
+        <div id="papers"></div>
+        <div class="case-footer">
+          <output id="opening-progress"></output>
+          <button type="button" id="case-next" hidden>Continue</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <main id="viewport" hidden>
+    <div id="art">
+      <img id="background" alt="" draggable="false">
+    </div>
+    <div id="room-controls">
+      <span id="room-guide">Hold and move to look · Click to inspect</span>
+      <button type="button" id="room-notebook"><kbd>E</kbd> Notebook</button>
+    </div>
+    <div id="object-name" aria-hidden="true" hidden></div>
+  </main>
+  <dialog id="reading" aria-label="Investigation dialogue">
+    <div class="reading-inner">
+      <h2 id="entry-title" hidden></h2>
+      <div id="entry-text"></div>
+      <div id="entry-actions"></div>
+    </div>
+  </dialog>
+  <dialog id="journal" aria-label="Notebook">
+    <img class="spread" src="assets/spread.png" alt="" draggable="false">
+    <section class="leaf board-leaf" aria-label="Investigation notes">
+      <h2 id="board-title">Connections</h2>
+      <div id="clue-board" aria-label="Pinned keywords">
+        <canvas id="yarn" aria-hidden="true"></canvas>
+        <div id="pinned-clues"></div>
+        <p id="board-empty">Drag keywords here.</p>
+      </div>
+      <p id="board-feedback" role="status"></p>
+      <div id="journal-story" hidden tabindex="0"></div>
+      <div id="board-actions">
+        <button type="button" id="view-notes" hidden>Read the note</button>
+        <button type="button" id="view-board" hidden>Back to connections</button>
+      </div>
+    </section>
+    <section class="leaf clue-leaf" aria-labelledby="clue-title">
+      <h2 id="clue-title">Keywords <span id="clue-count"></span></h2>
+      <div id="clue-grid"></div>
+      <p id="clue-hint"></p>
+    </section>
+    <div id="bookmarks" aria-label="Saved stories"></div>
+    <button type="button" id="journal-close" aria-label="Close notebook">×</button>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
