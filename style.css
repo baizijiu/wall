@@ -22,6 +22,23 @@ button { font: inherit; color: inherit; cursor: pointer }
 button:focus-visible { outline: 1px solid currentColor; outline-offset: 3px }
 button:disabled { cursor: default }
 
+.reset-progress {
+  position: fixed;
+  z-index: 10;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: .45em .75em;
+  border: 1px solid #efeae15c;
+  background: #141217e8;
+  color: var(--bone);
+  font-size: 14px;
+  text-shadow: none;
+}
+.reset-progress:hover { color: var(--clue-light) }
+body:has(#reading[open], #journal[open]) > .reset-progress,
+body:has(#journal[open]) #reading .reset-progress { display: none }
+
 #viewport {
   position: fixed;
   inset: 0;
@@ -97,9 +114,9 @@ dialog { border: 0; padding: 0; background: transparent; outline: none }
   font-size: clamp(14px, 1.3vw, 18px);
 }
 #entry-actions button:hover, .keyword:hover { text-decoration: underline; text-underline-offset: .17em }
-#entry-actions .passage-hint { width: 100%; margin: .12rem 0 0; color: #c2b2a0; font-size: .93rem }
 .keyword { padding: 0; border: 0; background: transparent; color: var(--klein-blue); text-shadow: none; white-space: nowrap }
 #reading .keyword {
+  color: var(--clue-light);
   text-decoration-color: #9eb7f0;
   outline-color: #9eb7f0;
 }
@@ -205,7 +222,7 @@ dialog { border: 0; padding: 0; background: transparent; outline: none }
 #board-empty { position: absolute; top: 45%; inset-inline: 10%; margin: 0; text-align: center; pointer-events: none }
 #board-feedback { min-height: 2.8em; margin: .2rem 0 0 }
 #journal-story { flex: 1; overflow: auto; margin: .55em 0 .4em; padding-right: .45em; white-space: pre-wrap; line-height: 1.52 }
-#board-actions { min-height: 1.9em }
+#board-actions { min-height: 1.9em; display: flex; flex-wrap: wrap; column-gap: 1.1em }
 #board-actions button { padding: .3rem 0; min-height: 1.9em; text-underline-offset: .18em; color: var(--clue-ink) }
 .clue-ghost {
   position: absolute;

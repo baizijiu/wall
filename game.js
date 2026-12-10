@@ -20,11 +20,12 @@
   const feedback = byId("board-feedback");
   const note = byId("journal-story");
   const toast = byId("toast");
-  const saveKey = "wall-investigation-v1";
+  const saveKey = "wall-investigation-v2";
   const allWords = groups.flatMap(([words]) => words);
+  const upstairsGroups = groups.slice(0, 5);
   const openingWords = opening.keywords;
-  const passageThreshold = 12;
-  const passageMessage = "You hear a stone shift behind the fireplace.";
+  const passageMessage = "You hear a strange sound from the fireplace.";
+  const altarLimitMs = 60_000;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   let saved = {};
@@ -46,6 +47,11 @@
   let wardrobeOpen = saved.wardrobeOpen === true;
   let room = "living";
   let inDark = false;
+  let altarElapsed = Number.isFinite(saved.altarElapsed) ? Math.max(0, saved.altarElapsed) : 0;
+  let altarStarted;
+  let investigationEnded = false;
+  let resetting = false;
+  let passageAnnounced = saved.passageAnnounced === true;
   let dialogue;
   let roomPointer;
   let cluePointer;
@@ -57,7 +63,7 @@
   let showingCompletedThread = false;
   const viewed = new Set();
   const tutorial = {
-    complete: saved.tutorialComplete === true,
+    complete: false,
     found: new Set(),
     placements: new Map(),
     thread: [],
@@ -99,19 +105,46 @@
   }
 
   function resumeMusic() {
-    if (intro.hidden && music.paused) play(music);
+    if (!investigationEnded && intro.hidden && music.paused) play(music);
   }
   document.addEventListener("pointerdown", resumeMusic, true);
   document.addEventListener("keydown", resumeMusic, true);
 
   function save() {
+    if (resetting) return;
     try {
       localStorage.setItem(saveKey, JSON.stringify({
         collected: [...collected], solved: [...solved], wardrobeOpen, activeStory,
-        tutorialComplete: tutorial.complete,
+        altarElapsed: timeAtAltar(), passageAnnounced,
         placements: Object.fromEntries(placements), threads: Object.fromEntries(threads),
       }));
     } catch {}
+  }
+
+  function timeAtAltar() {
+    return altarElapsed + (altarStarted === undefined ? 0 : performance.now() - altarStarted);
+  }
+
+  function trackAltar(isAtAltar) {
+    altarElapsed = timeAtAltar();
+    altarStarted = isAtAltar && !document.hidden && !investigationEnded ? performance.now() : undefined;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    trackAltar(room === "cellar" && reading.open && !inDark);
+    if (document.hidden) save();
+  });
+  window.addEventListener("pagehide", save);
+
+  function resetEverything() {
+    if (!window.confirm("Reset all game progress and start again?")) return;
+    resetting = true;
+    try { localStorage.removeItem(saveKey); } catch {}
+    window.location.reload();
+  }
+
+  for (const control of document.querySelectorAll(".reset-progress")) {
+    control.addEventListener("click", resetEverything);
   }
 
   function button(label, action) {
@@ -126,7 +159,7 @@
     clearTimeout(toastTimer);
     toast.textContent = message;
     toast.hidden = false;
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 4300);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 6500);
   }
 
   // Intro, object inspections, notebook entries, and both cellar levels share this renderer.
@@ -198,7 +231,17 @@
     return Boolean(animation);
   }
 
-  const cellarOpen = () => collected.size >= passageThreshold;
+  const cellarOpen = () => upstairsGroups.every((_, index) => solved.has(index));
+
+  function announcePassage() {
+    if (intro.hidden && !investigationEnded && !journal.open && !reading.open && !passageAnnounced && cellarOpen()) {
+      passageAnnounced = true;
+      save();
+      sound("passage");
+      notice(passageMessage);
+    }
+  }
+
   function markWord(control, word, found = collected) {
     control.classList.toggle("collected", found.has(word));
     control.setAttribute("aria-pressed", String(found.has(word)));
@@ -206,29 +249,11 @@
 
   function collect(control, word) {
     sound("click");
-    const wasOpen = cellarOpen();
     if (!collected.has(word)) {
       collected.add(word);
       save();
     }
     markWord(control, word);
-    if (intro.hidden && !wasOpen && cellarOpen()) {
-      sound("passage");
-      if (reading.open) {
-        dialogue.passageHint = true;
-        showPassageHint();
-      } else {
-        notice(passageMessage);
-      }
-    }
-  }
-
-  function showPassageHint() {
-    if (entryActions.querySelector(".passage-hint")) return;
-    const hint = document.createElement("p");
-    hint.className = "passage-hint";
-    typeText(hint, passageMessage);
-    entryActions.append(hint);
   }
 
   let advanceIntro;
@@ -306,6 +331,7 @@
       intro.hidden = true;
       viewport.hidden = false;
       showRoom("living");
+      announcePassage();
     });
   }
 
@@ -319,7 +345,6 @@
   });
   byId("case-next").addEventListener("click", () => {
     sound("page");
-    if (tutorial.complete) { showMission(); return; }
     introPage("tutorial", opening.notebook, { label: "Open notebook (E)", action: toggleJournal });
   });
   openingPage("start", () => openingPage("assignment", deliverFolder));
@@ -395,6 +420,10 @@
 
   function showRoom(id) {
     const changed = room !== id;
+    if (room === "cellar" && changed) {
+      trackAltar(false);
+      save();
+    }
     room = id;
     drawRoom();
     if (changed || !music.getAttribute("src")) startMusic();
@@ -418,6 +447,7 @@
       wardrobeOpen = !wardrobeOpen;
       drawRoom();
       save();
+      if (wardrobeOpen) openDialogue(objects.bedroom_wardrobe.entries);
     } else {
       sound("click");
       openDialogue(obj.entries);
@@ -470,6 +500,7 @@
   new ResizeObserver(() => updateView(true)).observe(viewport);
 
   function openDialogue(entries, choices = [], { dark = false, page = 0 } = {}) {
+    trackAltar(room === "cellar" && !dark);
     dialogue = { entries, choices, page };
     inDark = dark;
     reading.classList.toggle("dark", dark);
@@ -479,14 +510,14 @@
   }
 
   function drawEntry() {
-    const { entries, choices, page, passageHint } = dialogue;
+    const { entries, choices, page } = dialogue;
     const entry = entries[page];
     const title = byId("entry-title");
     title.textContent = entry.title || "";
     title.hidden = !entry.title;
     const hasNext = page + 1 < entries.length;
     entryActions.replaceChildren();
-    const actions = hasNext ? [["Continue", () => { dialogue.page++; drawEntry(); }]]
+    const actions = investigationEnded ? [] : hasNext ? [["Continue", () => { dialogue.page++; drawEntry(); }]]
       : choices.length ? choices : [["Close", closeDialogue]];
     const controls = actions.map(([label, action]) => button(label, () => {
       if (reveal(entryText)) return;
@@ -496,7 +527,6 @@
     entryActions.append(...controls);
     const waitForChoices = !hasNext && choices.length > 1;
     if (waitForChoices) for (const control of controls) control.hidden = true;
-    if (passageHint) showPassageHint();
     typeText(entryText, entry.text, { onDone: () => {
       if (waitForChoices) for (const control of controls) control.hidden = false;
     } });
@@ -528,6 +558,10 @@
     }
   });
   reading.addEventListener("cancel", event => {
+    if (investigationEnded) {
+      event.preventDefault();
+      return;
+    }
     if (room !== "cellar") return;
     event.preventDefault();
     if (inDark) upperCellar(true);
@@ -536,6 +570,7 @@
   reading.addEventListener("close", () => {
     typing.get(entryText)?.cancel();
     inDark = false;
+    announcePassage();
   });
 
   const inTutorial = () => !intro.hidden && intro.dataset.scene === "tutorial";
@@ -649,6 +684,7 @@
       refreshBoard();
       return;
     }
+    const wasOpen = cellarOpen();
     if (practice) {
       tutorial.thread = [...selection];
       tutorial.complete = true;
@@ -666,7 +702,8 @@
       feedback.textContent = "The missing reporters. Close the notebook to continue.";
       byId("journal-close").focus();
     } else {
-      feedback.textContent = `${groups[match][1]} is ready to read.`;
+      const ready = `${groups[match][1]} is ready to read.`;
+      feedback.textContent = !wasOpen && cellarOpen() ? `${ready} ${passageMessage}` : ready;
       byId("view-notes").focus();
     }
   }
@@ -717,6 +754,7 @@
     byId("clue-hint").textContent = clueGrid.childElementCount ? "Drag or click a word to pin it. Click four pins in turn to link them." : "";
     byId("view-board").hidden = !showingNote;
     byId("view-notes").hidden = showingNote || activeStory === undefined || inTutorial();
+    byId("end-investigation").hidden = !canEndInvestigation();
     const bookmarks = byId("bookmarks");
     bookmarks.hidden = inTutorial();
     bookmarks.replaceChildren(...[...solved].map(index => {
@@ -803,7 +841,7 @@
   new ResizeObserver(drawYarn).observe(board);
 
   function toggleJournal() {
-    if (inDark || (!intro.hidden && intro.dataset.scene !== "tutorial")) return;
+    if (investigationEnded || inDark || (!intro.hidden && intro.dataset.scene !== "tutorial")) return;
     sound("page");
     if (journal.open) { journal.close(); return; }
     reveal(entryText);
@@ -821,6 +859,27 @@
   byId("room-notebook").addEventListener("click", toggleJournal);
   byId("journal-close").addEventListener("click", toggleJournal);
   byId("view-notes").addEventListener("click", openNote);
+  byId("end-investigation").addEventListener("click", endInvestigation);
+
+  function canEndInvestigation() {
+    return intro.hidden && !investigationEnded && solved.size === groups.length;
+  }
+
+  function endInvestigation() {
+    if (!canEndInvestigation()) return;
+    const stayedTooLong = timeAtAltar() > altarLimitMs;
+    investigationEnded = true;
+    trackAltar(false);
+    save();
+    journal.close();
+    music.pause();
+    const outcome = stayedTooLong
+      ? "A sharp pain builds behind your eyes. You reach for the wall as the room begins to spin. The rats won’t stop scratching inside the stone."
+      : "You make it out of Exham Priory. You’ll never go back as long as you live.";
+    openDialogue([{
+      text: "I think I know what happened here. I’d better get out while I still can.\n\n" + outcome + "\n\nThe End",
+    }], [], { dark: true });
+  }
   byId("view-board").addEventListener("click", () => {
     showingNote = false;
     drawJournal();
@@ -831,6 +890,7 @@
     cancelClueDrag();
     typing.get(note)?.cancel();
     if (inTutorial() && tutorial.complete) showMission();
+    announcePassage();
   });
 
   document.addEventListener("keydown", event => {

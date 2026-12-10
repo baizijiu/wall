@@ -50,6 +50,7 @@
       <div id="entry-text"></div>
       <div id="entry-actions"></div>
     </div>
+    <button type="button" class="reset-progress">Reset Everything</button>
   </dialog>
   <dialog id="journal" aria-label="Notebook">
     <img class="spread" src="assets/spread.png" alt="" draggable="false">
@@ -65,6 +66,7 @@
       <div id="board-actions">
         <button type="button" id="view-notes" hidden>Read the note</button>
         <button type="button" id="view-board" hidden>Back to connections</button>
+        <button type="button" id="end-investigation" hidden>End the investigation</button>
       </div>
     </section>
     <section class="leaf clue-leaf" aria-labelledby="clue-title">
@@ -74,7 +76,9 @@
     </section>
     <div id="bookmarks" aria-label="Saved stories"></div>
     <button type="button" id="journal-close" aria-label="Close notebook">×</button>
+    <button type="button" class="reset-progress">Reset Everything</button>
   </dialog>
+  <button type="button" class="reset-progress">Reset Everything</button>
   <div id="toast" role="status" hidden></div>
 </body>
 </html>

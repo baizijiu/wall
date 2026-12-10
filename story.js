@@ -87,7 +87,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Walter de la Poer",
-          "text": "You look up at a man in a tall black hat. The name beneath the portrait is Walter de la Poer, an {a=Ancestor}ancestor{/a} of Delapore. You remember reading that he killed his own family three centuries ago. The villagers let him escape to Virginia."
+          "text": "A portrait of a gentleman in a tall black hat.\n\nThe inscription identifies him as Walter de la Poer, an {a=Ancestor}ancestor{/a} of Delapore. A note attached to the frame records his departure for Virginia after the deaths of his family."
         }
       ],
       "size": [
@@ -108,7 +108,7 @@ window.Wall = {
       "entries": [
         {
           "title": "The Family Records",
-          "text": "You lean in to read the family record. It calls Walter a gentle man. Three months after he fled, starving rats poured out of the empty house. Why did the villagers think he had saved his family?"
+          "text": "An oval frame containing a page from the family records.\n\nWalter de la Poer was accused of killing his family before fleeing to Virginia. The account describes him as a gentle man and notes that the villagers did not prevent his escape."
         }
       ],
       "size": [
@@ -129,7 +129,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Exham Priory",
-          "text": "You recognize Exham Priory in the picture. The note beneath it says Delapore bought the estate in 1918 and moved in on July 16, 1923. The house had stood empty for over three hundred years."
+          "text": "A framed picture of Exham Priory.\n\nA note on the back records the dates of its purchase and restoration: 1918–1923. The owner’s name is Mr. Delapore."
         }
       ],
       "size": [
@@ -150,7 +150,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Alfred, 1917",
-          "text": "You turn over a photograph of a young man in uniform. On the back you read, “My beloved {a=Son}son{/a}, Alfred. 1917.”"
+          "text": "A photograph of a young man in military clothing.\n\nOn the back, someone has written:\n“My beloved {a=Son}son{/a}, Alfred. 1917.”"
         }
       ],
       "size": [
@@ -171,7 +171,7 @@ window.Wall = {
       "entries": [
         {
           "title": "A Letter to His Father",
-          "text": "You unfold the letter tucked behind the photograph.\n\nDear {a=Father}Father{/a},\nFrom above, the trenches look like little cracks in the earth. I've made a good friend here, Captain Norrys. I hope you'll meet him someday.\nYour loving son, Alfred."
+          "text": "A small photograph with a letter tucked behind it.\n\nDear {a=Father}Father{/a},\nCaptain Norrys has shown me the ruins of Exham Priory. He tells me the estate once belonged to our family. I thought you would like to hear about it.\nYour loving son,\nAlfred"
         }
       ],
       "size": [
@@ -192,7 +192,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Statue by the Window",
-          "text": "You step closer to the statue by the window. Dust has settled into its eyes and along the folds of its robe."
+          "text": "A stone statue of a robed figure, set beside the window."
         }
       ],
       "size": [
@@ -212,8 +212,8 @@ window.Wall = {
       "room": "living",
       "entries": [
         {
-          "title": "Delapore's Private Letter",
-          "text": "You find a private letter between the books.\n\nDear Norrys,\nAs a {a=Descendant}descendant{/a} of the de la Poer family, I feel it is my duty to restore our ancestral home. I hope the villagers will no longer associate our name with those terrible stories."
+          "title": "Delapore’s Private Letter",
+          "text": "A tall wooden bookcase. Among the books, you find a letter addressed to Norrys:\n\nAs a {a=Descendant}descendant{/a} of the de la Poer family, I hope to restore our ancestral home and clear our name of the stories still told in Anchester.\nDelapore"
         }
       ],
       "size": [
@@ -233,8 +233,8 @@ window.Wall = {
       "room": "living",
       "entries": [
         {
-          "title": "An Empty Table",
-          "text": "You see a low table in the sunlight. Dust lies thick across it. When you brush it with a fingertip, you leave the first mark anyone has made in a long time."
+          "title": "Coffee Table",
+          "text": "A low wooden table with a rounded top and carved legs."
         }
       ],
       "size": [
@@ -255,7 +255,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Armchair",
-          "text": "You follow the angle of the high-backed chair. Whoever sat here would have been looking straight into the fireplace."
+          "text": "A high-backed armchair with a carved wooden frame, facing the fireplace."
         }
       ],
       "size": [
@@ -276,7 +276,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Sofa",
-          "text": "You lean toward the sofa and hear a faint {a=Squeaking}squeaking{/a}. You wait for the cushion to settle. The sound comes again from farther back."
+          "text": "An upholstered sofa with a curved wooden frame.\n\nA faint {a=Squeaking}squeaking{/a} comes from behind it. You look beneath the cushions, but find nothing."
         }
       ],
       "size": [
@@ -297,7 +297,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Stone Figurines",
-          "text": "You recognize one of the stone figures on the mantel. It resembles the {a=Idol}idol{/a} of Cybele in the old records, a crowned woman beside a lion. You're standing on the site of her Roman temple."
+          "text": "Two stone figurines stand on the mantelpiece. One resembles an {a=Idol}idol{/a} pictured in the priory’s old temple records. A partly burned {a=Candle}candle{/a} stands beside it."
         }
       ],
       "size": [
@@ -318,7 +318,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Door to the Landing",
-          "text": "You feel a draft coming from the landing."
+          "text": "A wooden door leading back to the landing."
         }
       ],
       "destination": "living",
@@ -339,12 +339,12 @@ window.Wall = {
       "source_index": 3,
       "entries": [
         {
-          "title": "Behind the Tapestry",
-          "text": "You lift a loose corner of the tapestry. Delapore's cats tore it down after hearing {a=Scratching}scratching{/a} inside the wall. You see the same solid stone he did."
+          "title": "Delapore’s Diary",
+          "text": "An elaborate tapestry hangs on the wall, decorated with intricate patterns. Behind it, you discover Delapore’s diary:\n\nJuly 1923\nLast night, I was awakened by a persistent {a=Scratching}scratching{/a} sound behind the tapestry. My old cat leapt from the bed and tore down part of it. Behind the tapestry, however, there was nothing but solid stone."
         },
         {
-          "title": "The Empty Traps",
-          "text": "You read that Delapore set traps throughout the house. He checked them every morning. He never caught a single rat."
+          "title": "Delapore’s Diary, continued",
+          "text": "I have placed several traps around the room. So far, they remain empty.\n\nI had another peculiar dream last night. An enormous cavern, an old herdsman, and a herd of creatures whose faces I could not clearly see.\n\nI hope to sleep better tonight."
         }
       ],
       "size": [
@@ -364,8 +364,8 @@ window.Wall = {
       "source_index": 4,
       "entries": [
         {
-          "title": "Alfred's Belongings",
-          "text": "You find Alfred's things among his father's clothes."
+          "title": "Wardrobe",
+          "text": "An antique wardrobe made of fine, dark wood. Its craftsmanship suggests it has stood here for generations.\n\nInside, you find a photograph of two young men in military clothing. One holds a {a=Rifle}rifle{/a}, while the other rests a hand on his shoulder. Both are smiling.\n\nOn the back: “Alfred & Edward, 1917.”"
         }
       ],
       "toggle": "wardrobe",
@@ -387,7 +387,11 @@ window.Wall = {
       "entries": [
         {
           "title": "Military Uniform",
-          "text": "You see a folded military {a=Uniform}uniform{/a} among Delapore's clothes. You recognize it from the photograph of Alfred."
+          "text": "A folded military {a=Uniform}uniform{/a}. The name Alfred Delapore is stitched inside the collar."
+        },
+        {
+          "title": "The Velvet Box",
+          "text": "Beneath the folded clothes, you find a small velvet box containing a military {a=Medal}medal{/a}. The name on its accompanying card is Alfred Delapore."
         }
       ],
       "when": "open",
@@ -409,7 +413,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Letter from Alfred",
-          "text": "You ease a letter out from beneath the uniform.\n\nDear Father,\nFrom above, the {a=Trenches}trenches{/a} look like little cracks in the earth. It's difficult to believe how many men live and die down there. I've made a good friend here, Captain Norrys.\nYour loving son, Alfred."
+          "text": "A letter tucked beneath the folded uniform:\n\nDear {a=Father}Father{/a},\nFrom above, the {a=Trenches}trenches{/a} look like little cracks in the earth. It is difficult to believe how many men live and die down there. I have made a good friend here, Captain Norrys. I hope you will have the chance to meet him someday.\nYour loving son,\nAlfred"
         }
       ],
       "when": "open",
@@ -431,7 +435,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Wardrobe Door",
-          "text": "You rest a hand on the wardrobe door. Alfred's things may still be inside."
+          "text": "A panelled door with a small metal handle."
         }
       ],
       "when": "closed",
@@ -453,12 +457,8 @@ window.Wall = {
       "source_index": 8,
       "entries": [
         {
-          "title": "Delapore's Diary",
-          "text": "You open Delapore's diary to July 1923.\n\nI was awakened by a persistent scratching behind the tapestry. My cat tore it down. There was only stone. I dreamed again of a cavern, an old herdsman, and creatures whose faces I couldn't see."
-        },
-        {
-          "title": "Photograph of a Black Cat",
-          "text": "You find a photograph of a black cat tucked into the diary. On the back, Delapore wrote, “July 22. He spent nearly an hour {a=Hissing}hissing{/a} at the wall today. I could see nothing there.”"
+          "title": "Four-poster Bed",
+          "text": "A luxurious four-poster bed made of finely carved wood, with elaborate details and rich curtains.\n\nOn it, you find a photograph of a young man in military clothing. On the back, someone has written:\n“My beloved {a=Son}son{/a}, Alfred. 1917.”"
         }
       ],
       "size": [
@@ -478,12 +478,8 @@ window.Wall = {
       "source_index": 9,
       "entries": [
         {
-          "title": "The Velvet Box",
-          "text": "You lift the lid of the chest and find a velvet box. You open it to find Alfred's military {a=Medal}medal{/a}. The box is dusty. The medal looks freshly polished."
-        },
-        {
-          "title": "A Military Photograph",
-          "text": "You hold a photograph up to the light. Alfred and Edward Norrys are smiling. One holds a {a=Rifle}rifle{/a}. The other rests a hand on his shoulder. On the back you read, “Alfred & Edward, 1917.”"
+          "title": "Photograph of a Black Cat",
+          "text": "An antique wooden chest at the foot of the bed.\n\nInside, you find a photograph of Delapore’s old black cat. On the back, he has written a small note:\n\nJuly 22. He spent nearly an hour {a=Hissing}hissing{/a} at the bedroom wall today. I could see nothing there."
         }
       ],
       "size": [
@@ -503,8 +499,8 @@ window.Wall = {
       "source_index": 10,
       "entries": [
         {
-          "title": "Sleepless Nights",
-          "text": "You find a loose diary page on the settee. Six days after moving in, Delapore wrote that all nine cats had begun clawing at the walls. You read the last line twice. He could hear hundreds of rats moving behind the stone."
+          "title": "Settee",
+          "text": "An elegant sofa upholstered in rich fabric, with a beautifully carved wooden frame."
         }
       ],
       "size": [
@@ -525,7 +521,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Wardrobe Door",
-          "text": "You can see a folded uniform and a letter inside the open wardrobe."
+          "text": "The open door reveals folded clothes and a letter inside the wardrobe."
         }
       ],
       "when": "open",
@@ -548,7 +544,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Door to the Living Room",
-          "text": "You can still see the living room through the doorway."
+          "text": "A wooden doorway leading back to the living room."
         }
       ],
       "destination": "living",
@@ -570,11 +566,11 @@ window.Wall = {
       "entries": [
         {
           "title": "The Restoration Contract",
-          "text": "You pull open a desk drawer and find the restoration {a=Contract}contract{/a}. You run down the list of workers. Delapore had to hire every one of them from outside Anchester."
+          "text": "A heavy wooden desk with several drawers. In one drawer, you find a {a=Contract}contract{/a} for the restoration of Exham Priory.\n\nNone of the workers listed in the document came from Anchester."
         },
         {
-          "title": "Norrys's Papers",
-          "text": "You read that Delapore and Norrys returned on August 8 with five specialists. Norrys never came back alive. At the bottom of the page, you notice a little drawing of the fireplace."
+          "title": "Norrys’s Papers",
+          "text": "Beneath the contract lies a sheet of Norrys’s notes. A small drawing marks a route below the fireplace. The date of the planned investigation is August 8, 1923."
         }
       ],
       "size": [
@@ -595,7 +591,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Construction Permit",
-          "text": "You slip an official {a=Permit}permit{/a} out of the rack. The seal authorizing the restoration of Exham Priory is still intact."
+          "text": "A wooden rack holding restoration documents.\n\nOne sheet is an official {a=Permit}permit{/a} authorizing work on Exham Priory. Several dates record the progress of the repairs."
         }
       ],
       "size": [
@@ -616,11 +612,11 @@ window.Wall = {
       "entries": [
         {
           "title": "Local Historical Records",
-          "text": "You read an account of ceremonies held at the priory. The de la Poers made an {a=Offering}offering{/a} to an ancient deity. You find several names in the margin. All of them belonged to villagers who disappeared."
+          "text": "A bound collection of local records. One passage describes an {a=Offering}offering{/a} made at the priory’s altar. Later entries mention secret ceremonies and villagers who disappeared."
         },
         {
           "title": "The Vegetable Gardens",
-          "text": "You turn the page and find another account of the estate's vegetable gardens. Again, someone remarks on how much they produced."
+          "text": "Another passage describes the priory’s vegetable gardens. Their harvests were far greater than the household could have consumed."
         }
       ],
       "size": [
@@ -640,8 +636,8 @@ window.Wall = {
       "source_index": 6,
       "entries": [
         {
-          "title": "Thomas Blackwood's Notes",
-          "text": "You recognize Thomas Blackwood's handwriting.\n\nArthur woke me last night. He heard a strange {a=Shuffling}shuffling{/a} inside the walls. We searched the room together and found nothing. I've never seen him so uneasy."
+          "title": "Thomas Blackwood’s Notes",
+          "text": "A notebook tucked among the books. You recognize Thomas Blackwood’s handwriting:\n\nArthur woke me last night. He heard a strange {a=Shuffling}shuffling{/a} inside the walls. We searched the room together and found nothing. I have never seen him so uneasy."
         }
       ],
       "size": [
@@ -662,7 +658,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Armillary Sphere",
-          "text": "You follow the interlocking rings with a finger. They chart the heavens. Somewhere much closer, you can hear something moving inside the wall."
+          "text": "A brass armillary sphere, its interlocking rings marked with divisions of the heavens."
         }
       ],
       "size": [
@@ -683,7 +679,7 @@ window.Wall = {
       "entries": [
         {
           "title": "The Lost Family History",
-          "text": "You read that the family's history was kept in a sealed letter. It burned with their American home during the Civil War. Delapore may have known as little about this place as you did when you arrived."
+          "text": "A volume of family history. A passage refers to a sealed letter passed down through the Delapore family. It was lost when their American home burned during the Civil War."
         }
       ],
       "size": [
@@ -704,7 +700,7 @@ window.Wall = {
       "entries": [
         {
           "title": "The Temple beneath the Priory",
-          "text": "You trace the date with your finger. The family acquired the estate in 1261. The priory stands on a Roman temple to Cybele, and beneath the temple are the remains of an older sanctuary."
+          "text": "A book on the history of Exham Priory. It records that the de la Poer family acquired the estate in 1261. The building stands above a Roman temple to Cybele and the remains of an older sanctuary."
         }
       ],
       "size": [
@@ -725,7 +721,7 @@ window.Wall = {
       "entries": [
         {
           "title": "Bronze Incense Burner",
-          "text": "You lift the lid and find a bronze vessel worked with unfamiliar symbols. When you tilt it, the burnt {a=Incense}incense{/a} inside slides against the metal."
+          "text": "A small wooden box containing a bronze vessel. Dark traces of burnt {a=Incense}incense{/a} remain inside. Its markings resemble those in the temple records."
         }
       ],
       "size": [
@@ -746,11 +742,11 @@ window.Wall = {
       "entries": [
         {
           "title": "Architectural Blueprint",
-          "text": "You unroll a {a=Blueprint}blueprint{/a} of the priory. Successive foundations show through the overlapping lines."
+          "text": "A rolled {a=Blueprint}blueprint{/a} of Exham Priory. A thin line beside the fireplace matches the mark in Thomas’s notes."
         },
         {
-          "title": "Norrys's Sketch",
-          "text": "You turn over the plan and find Norrys's sketch of a stone altar. He wrote, “There seems to be a current of air beneath the stone. Further examination required.”"
+          "title": "Norrys’s Sketch",
+          "text": "On the reverse is Norrys’s sketch of a stone altar. Beside it, he wrote:\n“There seems to be a current of air beneath the stone. Further examination required.”"
         }
       ],
       "size": [
@@ -771,11 +767,11 @@ window.Wall = {
       "entries": [
         {
           "title": "Desk Lamp",
-          "text": "You lean into the small circle of light. Beyond the lamp, the corners of the study disappear."
+          "text": "A brass desk lamp."
         },
         {
-          "title": "Wax on the Brass",
-          "text": "You see the stump of a {a=Candle}candle{/a}. Ash is worked into the wax. On Norrys's sketch, every flame around the altar leans toward the centre."
+          "title": "Norrys’s Note",
+          "text": "Beside the base lies a sketch of the altar. Norrys noted that a flame bent toward a gap in the stone."
         }
       ],
       "size": [
@@ -796,7 +792,7 @@ window.Wall = {
       "entries": [
         {
           "title": "The Property Deed",
-          "text": "You lift the top sheet and recognize the property {a=Deed}deed{/a}. Delapore's name is on it, alongside the date, 1918."
+          "text": "Papers and writing materials lie across the desk. Among them is the property {a=Deed}deed{/a} for Exham Priory.\n\nThe buyer is Mr. Delapore. The date is 1918."
         }
       ],
       "size": [
@@ -816,8 +812,8 @@ window.Wall = {
       "source_index": 14,
       "entries": [
         {
-          "title": "An Empty Chair",
-          "text": "You run your hand across the worn back of the chair. Whoever sat here left the papers spread out within reach."
+          "title": "Desk Chair",
+          "text": "A wooden chair with a carved back, drawn up to the desk."
         }
       ],
       "size": [
@@ -897,7 +893,7 @@ window.Wall = {
       "entries": [
         {
           "title": "The Fireplace",
-          "text": "You crouch beside the fireplace. Soot darkens the bricks inside, and the rest of the room is thick with dust. Curiously, the floor beside the hearth is clean. You run your finger along the stone. It comes away clean, too."
+          "text": "A stone fireplace with a carved surround. Soot darkens the hearth. Along one edge, a strip of stone is noticeably cleaner than the floor around it."
         }
       ]
     }
@@ -1030,38 +1026,38 @@ window.Wall = {
     "entrance": [
       {
         "title": "Behind the Hearth",
-        "text": "You press against the clean edge of the hearth. A slab shifts inward. Cold air rises from a narrow flight of steps. You can finally see where they begin."
+        "text": "The clean edge of the hearth gives way under your hand. A stone slab shifts inward, revealing a narrow flight of steps. Cold air rises from below."
       }
     ],
     "upper": [
       {
         "title": "Beneath the Fireplace",
-        "text": "You duck under the lintel. The stair opens onto a low chamber. You make out a stone altar, ringed by the stubs of candles. A single {a=Candle}candle{/a} is still upright. Its flame bends toward a slit behind the altar."
+        "text": "A stone altar stands in a low chamber beneath the fireplace. Around its base are several stubs of wax. One candle still burns, its flame bending toward a slit behind the altar."
       },
       {
         "title": "The Altar",
-        "text": "You see a blue mark on the slab and a shallow dish for an {a=Offering}offering{/a}. At the foot of a chipped {a=Idol}idol{/a}, a bronze bowl still holds a little {a=Incense}incense{/a}. The smell catches in your throat."
+        "text": "A blue pencil mark crosses the altar slab. Beside it are a shallow offering dish and a chipped stone idol. A bronze bowl at its base holds traces of incense."
       },
       {
         "title": "The Lower Steps",
-        "text": "You look into the slit behind the altar. The first few steps are visible. Beyond them, the light stops. You can still turn back to the fireplace."
+        "text": "A narrow opening behind the altar leads to another flight of steps. Only the first few are visible. The passage continues beyond the light."
       }
     ],
     "lower": [
       {
-        "text": "The last of the light disappears. Your knee strikes a long stone {a=Trough}trough{/a}. Your fingers find dry, brittle stalks inside. You follow the worn rim to the low stone partition of a {a=Pen}pen{/a}."
+        "text": "In the dark, your hand finds the rim of a stone {a=Trough}trough{/a}. Dry vegetable stalks lie inside. A low partition beside it forms a {a=Pen}pen{/a}, with a latch on the outside of its gate."
       },
       {
-        "text": "Rust comes away in flakes when you touch the bars of an iron {a=Cage}cage{/a}. A leather {a=Leash}leash{/a} hangs from a ring in the wall. As you untangle your fingers, claws tick across the floor. A rat squeals beside your boot. Several more answer from inside the wall."
+        "text": "A rusted iron {a=Cage}cage{/a} stands beside the partition. A leather {a=Leash}leash{/a} hangs from a ring in the wall. As your fingers pass over the bars, a rat squeals near your boot."
       },
       {
-        "text": "Your shoe knocks something loose. You crouch and feel the smooth curve of a {a=Skull}skull{/a}, then the teeth of a loose {a=Jaw}jaw{/a}. Your hand moves past a long {a=Femur}femur{/a} and a broken {a=Rib}rib{/a} with small grooves along it."
+        "text": "Loose bones cover the ground by the wall. Your fingers trace a human {a=Skull}skull{/a} and the teeth of a detached {a=Jaw}jaw{/a}. Nearby lie a long {a=Femur}femur{/a} and a broken {a=Rib}rib{/a}, its surface scored with small grooves."
       },
       {
-        "text": "Something hard circles one of the bare finger bones by the bars. You work the {a=Signet}signet{/a} loose. Farther on, a chain catches on your cuff. It leads to a stopped {a=Pocket Watch}pocket watch{/a}. Beside it you touch a torn {a=Cufflink}cufflink{/a} and the bent wire arms of a pair of {a=Spectacles}spectacles{/a}."
+        "text": "A {a=Signet}signet{/a} ring still encircles a finger bone beside the bars. Its raised crest is familiar from the family records.\n\nFarther along, you find Thomas’s stopped {a=Pocket Watch}pocket watch{/a}, a {a=Cufflink}cufflink{/a} caught in a torn sleeve, and Arthur’s bent {a=Spectacles}spectacles{/a}."
       },
       {
-        "text": "Cloth brushes the back of your hand. You feel a sleeve, a shoulder, then the open edge of a shirt. One side of the body is still intact. The other has been eaten away. You pull back. For a moment the passage is quiet. Then the chewing starts again."
+        "text": "The sleeve leads to a body lying against the wall. One side is intact; the other has been eaten away. You pull your hand back. After a moment of silence, the chewing starts again."
       }
     ]
   }
